@@ -1,22 +1,12 @@
 # Books
 
-Pre-indexed Chinese classics for RAG Studio on Windows. The release contains Zhu Xi's [Sishu Zhangju Jizhu](https://zh.wikisource.org/wiki/%E5%9B%9B%E6%9B%B8%E7%AB%A0%E5%8F%A5%E9%9B%86%E8%A8%BB) in 33 documents and 833 pre-indexed chunks.
+Reusable text chunks and precomputed embeddings for Zhu Xi's Sishu Zhangju Jizhu (四書章句集註).
 
-## Open a pre-indexed database
+- [chunks.jsonl](https://github.com/triplespeak/Books/releases/download/v1.0.0/chunks.jsonl) contains 833 UTF-8 text records. Each line is a JSON object with `chunk_id`, `document`, `sequence`, and `text`.
+- [embeddings.npy](https://github.com/triplespeak/Books/releases/download/v1.0.0/embeddings.npy) contains an 833 x 1,024 NumPy array of float32 vectors. Row 0 matches line 1 of the JSONL file, and so on. Keep that order when pairing vectors with chunk IDs.
 
-Download [Books-v1.0.0.zip](https://github.com/triplespeak/Books/releases/download/untagged-44750b3962c4007f9703/Books-v1.0.0.zip).
+## Embedding model
 
-1. Install or build RAG Studio separately. Extract the archive so that a new writable folder, for example C:\Books, contains rag.db.
-2. Launch RAG Studio with that folder. In PowerShell, from the directory containing the executable, run:
+[Microsoft Harrier OSS v1 0.6B](https://huggingface.co/microsoft/harrier-oss-v1-0.6b), using the [Q8_0 GGUF conversion](https://huggingface.co/cstr/harrier-0.6b-GGUF) with the llama.cpp tokenizer repair and last-token pooling. The repaired file used was `harrier-0.6b-q8_0-llamacpp.gguf` (SHA-256 `89a78a2fe48c338b9e9d3c33c9315d946bf4dce74d18faae7bc94ae9475ff311`). Generate compatible query vectors with the same model and compare them to the stored vectors using cosine similarity.
 
-   ```powershell
-   .\RagStudio.exe '--data=C:\Books'
-   ```
-
-3. Select a collection and choose BM25 to search immediately. For Vector or Hybrid, use the same Harrier OSS v1 0.6B Q8_0 embedding model, with 1,024 dimensions and the llama.cpp tokenizer repair described in RAG Studio's model documentation. The original GGUF is available from [cstr/harrier-0.6b-GGUF](https://huggingface.co/cstr/harrier-0.6b-GGUF). Run RAG Studio's tools/fix_harrier_gguf.py on harrier-0.6b-q8_0.gguf, select the resulting file under Models, and start the embedding server. Chat answers also require a running chat model.
-
-Keep the pre-indexed database in its own data folder if you already use RAG Studio with another database.
-
-## License
-
-The repository's original documentation is MIT licensed. The classical text is in the public domain. Wikisource contributors are credited through the source page history, and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) applies where applicable. The release includes source attribution.
+Text from [Chinese Wikisource](https://zh.wikisource.org/wiki/%E5%9B%9B%E6%9B%B8%E7%AB%A0%E5%8F%A5%E9%9B%86%E8%A8%BB). The classical work is public domain. Wikisource contributions retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) where applicable. The repository documentation is MIT licensed.
